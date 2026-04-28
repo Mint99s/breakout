@@ -1,4 +1,12 @@
 # -*- coding: utf-8 -*-
+import sys
+import os
+
+if sys.platform == 'win32':
+    os.environ['PYTHONIOENCODING'] = 'utf-8'
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
+
 import pygame
 
 SCREEN_WIDTH = 800
@@ -40,3 +48,25 @@ POWERUP_TYPES = ['expand', 'shrink', 'slow', 'fast', 'multiball', 'life']
 
 INITIAL_LIVES = 3
 POINTS_PER_BRICK = 100
+
+FONT_SIZES = {
+    'large': 72,
+    'medium': 48,
+    'small': 36
+}
+
+CHINESE_FONTS = [
+    'simhei',
+    'simsun',
+    'msyh',
+    'kaiti',
+    'nsimsun'
+]
+
+def get_chinese_font():
+    pygame.init()
+    available_fonts = pygame.font.get_fonts()
+    for font_name in CHINESE_FONTS:
+        if font_name in available_fonts:
+            return font_name
+    return None

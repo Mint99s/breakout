@@ -18,9 +18,20 @@ class Game:
             self.background = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
             self.background.fill((10, 10, 30))
         
-        self.font_large = pygame.font.Font(None, 72)
-        self.font_medium = pygame.font.Font(None, 48)
-        self.font_small = pygame.font.Font(None, 36)
+        chinese_font_name = get_chinese_font()
+        if chinese_font_name:
+            try:
+                self.font_large = pygame.font.SysFont(chinese_font_name, 72)
+                self.font_medium = pygame.font.SysFont(chinese_font_name, 48)
+                self.font_small = pygame.font.SysFont(chinese_font_name, 36)
+            except:
+                self.font_large = pygame.font.Font(None, 72)
+                self.font_medium = pygame.font.Font(None, 48)
+                self.font_small = pygame.font.Font(None, 36)
+        else:
+            self.font_large = pygame.font.Font(None, 72)
+            self.font_medium = pygame.font.Font(None, 48)
+            self.font_small = pygame.font.Font(None, 36)
         
         self.reset_game()
     

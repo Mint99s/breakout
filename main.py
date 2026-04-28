@@ -1,9 +1,15 @@
 # -*- coding: utf-8 -*-
-import pygame
 import sys
 import os
 
+if sys.platform == 'win32':
+    os.environ['PYTHONIOENCODING'] = 'utf-8'
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
+
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
+
+import pygame
 
 from config import SCREEN_WIDTH, SCREEN_HEIGHT
 from game import Game
